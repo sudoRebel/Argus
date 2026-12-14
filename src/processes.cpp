@@ -29,6 +29,7 @@ std::vector<ProcessInfo> getProcesses() {
       proc.ppid = std::stoi(getValue(statusPath, "PPid:", true));
       proc.vm_rss = std::stoull(getValue(statusPath, "VmRSS:", true));
       proc.vm_size = std::stoull(getValue(statusPath, "VmSize:", true));
+      proc.state = getState(statusPath);
       proc.name = getValue(statusPath, "Name:", false);
 
       processList.push_back(std::move(proc));

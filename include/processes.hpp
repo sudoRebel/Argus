@@ -10,6 +10,7 @@ struct ProcessInfo {
   pid_t ppid = 0;               // Parent Process ID
   uint64_t vm_size = 0;         // Virtual memory size in KB
   uint64_t vm_rss = 0;          // Resident set size (physical memory) in KB
+  char state = ' ';             // Procss state "A,S,I"
   std::string name = "unknown"; // Executable/Process name
 };
 
