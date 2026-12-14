@@ -1,4 +1,5 @@
 #include "utils.hpp"
+#include <cstddef>
 #include <fstream>
 
 std::string getValue(const std::string &filePath, const std::string_view target,
@@ -25,4 +26,29 @@ std::string getValue(const std::string &filePath, const std::string_view target,
     }
   }
   return "";
+}
+
+char getState(const std::string &filePath) {
+  std::ifstream file(filePath);
+  if (!file.is_open()) {
+    return ' ';
+  }
+
+  std::string line;
+  while (std::getline(file, line)) {
+    if (line.starts_with("State:")) {
+      std::size_t firstChar = line.find_first_not_of(" \t\r\n", 6);
+      if (firstChar == std::string::npos) {
+        return ' ';
+      }
+
+      char state = line[firstChar];
+      if (state == 'S' || state == 'A' || state == 'I') {
+        return state;
+      }
+      return ' ';
+    }
+  }
+
+  return ' ';
 }

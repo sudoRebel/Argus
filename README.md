@@ -28,7 +28,7 @@ A lightweight C++20 task manager library for Linux, focused on process scanning,
 Clone the repository and enter the project directory:
 
 ```bash
-git clone [https://github.com/sudoRebel/Argus.git](https://github.com/sudoRebel/Argus.git) && cd Argus
+git clone https://github.com/sudoRebel/Argus.git && cd Argus
 ```
 
 Because Argus does not use a `Makefile` or build system yet, choose one of the two integration methods below.
